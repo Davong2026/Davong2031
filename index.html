@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAKRAW SPORT</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#10121a;color:white;
+}
+header{
+ background:#191d29;padding:20px;
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;
+}
+.logo{font-size:25px;font-weight:bold;color:#ff5722}
+nav a{color:white;text-decoration:none;margin:10px}
+.hero{
+ text-align:center;padding:75px 20px;
+ background:linear-gradient(135deg,#202438,#601b2b);
+}
+.hero h1{font-size:38px}
+.hero p{color:#ddd}
+.btn{
+ background:#ff5722;color:white;border:0;
+ padding:12px 25px;border-radius:8px;
+ cursor:pointer;font-weight:bold;
+}
+.container{max-width:1100px;margin:auto;padding:30px 15px}
+.products{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:20px;
+}
+.card{
+ background:#202432;border-radius:14px;
+ overflow:hidden;padding:15px;text-align:center;
+}
+.shirt{
+ height:180px;display:flex;align-items:center;
+ justify-content:center;font-size:75px;
+ border-radius:10px;
+}
+.red{background:linear-gradient(135deg,#ed3434,#161616)}
+.purple{background:linear-gradient(135deg,#8739db,#151515)}
+.orange{background:linear-gradient(135deg,#ff8a00,#151515)}
+.blue{background:linear-gradient(135deg,#42b9ff,#fff);color:#111}
+.green{background:linear-gradient(135deg,#21aa65,#111)}
+.card h3{margin:12px}
+.card button{margin:5px}
+.order{
+ background:#202432;padding:25px;
+ border-radius:14px;max-width:600px;margin:25px auto;
+}
+input,select{
+ width:100%;padding:12px;margin:8px 0;
+ border:1px solid #555;border-radius:7px;
+ background:#111827;color:white;
+}
+footer{text-align:center;padding:25px;background:#191d29}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">TAKRAW SPORT</div>
+ <nav>
+  <a href="#home">ໜ້າຫຼັກ</a>
+  <a href="#products">ສິນຄ້າ</a>
+  <a href="#order">ສັ່ງຊື້</a>
+ </nav>
+</header>
+
+<section class="hero" id="home">
+ <h1>ເສື້ອກີລາກະຕໍ້</h1>
+ <p>ສະໄຕລ໌ທັນສະໄໝ ໂດດເດັ່ນທຸກການແຂ່ງຂັນ</p>
+ <a href="#products"><button class="btn">ເລືອກຊື້ເສື້ອ</button></a>
+</section>
+
+<section class="container" id="products">
+ <h2>ສິນຄ້າຂອງພວກເຮົາ</h2>
+ <div class="products" id="productList"></div>
+</section>
+
+<section class="container" id="order">
+ <div class="order">
+  <h2>ສັ່ງຊື້ເສື້ອ</h2>
+  <label>ສີເສື້ອ</label>
+  <select id="color">
+   <option>ແດງ-ດຳ</option>
+   <option>ມ່ວງ-ດຳ</option>
+   <option>ສົ້ມ-ດຳ</option>
+   <option>ຟ້າ-ຂາວ</option>
+   <option>ຂຽວ-ດຳ</option>
+  </select>
+
+  <label>ຂະໜາດ</label>
+  <select id="size">
+   <option>S</option><option>M</option>
+   <option selected>L</option>
+   <option>XL</option><option>XXL</option>
+  </select>
+
+  <label>ເບີເສື້ອ</label>
+  <input id="number" value="10">
+
+  <label>ຊື່ເທິງເສື້ອ</label>
+  <input id="shirtName" value="ເສື້ອກະຕໍ້">
+
+  <label>ຈຳນວນ</label>
+  <input id="quantity" type="number" value="1" min="1">
+
+  <label>ຊື່ຜູ້ສັ່ງ</label>
+  <input id="customer" placeholder="ປ້ອນຊື່ຂອງທ່ານ">
+
+  <button class="btn" onclick="orderNow()">
+   ຢືນຢັນການສັ່ງຊື້
+  </button>
+  <div id="result"></div>
+ </div>
+</section>
+
+<footer>
+ <h3>TAKRAW SPORT</h3>
+ <p>ຂອບໃຈທີ່ໃຊ້ບໍລິການ</p>
+</footer>
+
+<script>
+const products=[
+ ["ແດງ-ດຳ","red"],
+ ["ມ່ວງ-ດຳ","purple"],
+ ["ສົ້ມ-ດຳ","orange"],
+ ["ຟ້າ-ຂາວ","blue"],
+ ["ຂຽວ-ດຳ","green"]
+];
+
+const list=document.getElementById("productList");
+
+products.forEach((p)=>{
+ const card=document.createElement("div");
+ card.className="card";
+ card.innerHTML=`
+  <div class="shirt ${p[1]}">👕</div>
+  <h3>ເສື້ອກະຕໍ້ ${p[0]}</h3>
+  <p>ມີຂະໜາດ S - XXL</p>
+  <button class="btn" onclick="chooseColor('${p[0]}')">
+   ເລືອກແບບນີ້
+  </button>`;
+ list.appendChild(card);
+});
+
+function chooseColor(color){
+ document.getElementById("color").value=color;
+ document.getElementById("order").scrollIntoView();
+}
+
+function orderNow(){
+ const color=document.getElementById("color").value;
+ const size=document.getElementById("size").value;
+ const number=document.getElementById("number").value;
+ const shirtName=document.getElementById("shirtName").value;
+ const quantity=document.getElementById("quantity").value;
+ const customer=document.getElementById("customer").value;
+
+ if(!customer || !number || quantity<1){
+  alert("ກະລຸນາປ້ອນຂໍ້ມູນໃຫ້ຄົບ");
+  return;
+ }
+
+ const message=
+ `ສັ່ງເສື້ອ TAKRAW SPORT
+ຊື່ລູກຄ້າ: ${customer}
+ສີ: ${color}
+ຂະໜາດ: ${size}
+ເບີ: ${number}
+ຊື່ເສື້ອ: ${shirtName}
+ຈຳນວນ: ${quantity} ໂຕ`;
+
+ document.getElementById("result").innerHTML=
+ `<p style="color:#4ade80">ກຽມລາຍລະອຽດການສັ່ງຊື້ສຳເລັດ!</p>
+ <pre style="white-space:pre-wrap">${message}</pre>`;
+}
+</script>
+</body>
+</html>
