@@ -5,63 +5,133 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TAKRAW SPORT</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;font-family:Arial,sans-serif;
- background:#10121a;color:white;
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#10121a;
+ color:white;
 }
+
 header{
- background:#191d29;padding:20px;
- display:flex;justify-content:space-between;
- align-items:center;flex-wrap:wrap;
+ background:#191d29;
+ padding:20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
 }
-.logo{font-size:25px;font-weight:bold;color:#ff5722}
-nav a{color:white;text-decoration:none;margin:10px}
+
+.logo{
+ font-size:25px;
+ font-weight:bold;
+ color:#ff5722;
+}
+
+nav a{
+ color:white;
+ text-decoration:none;
+ margin:10px;
+}
+
 .hero{
- text-align:center;padding:75px 20px;
+ text-align:center;
+ padding:75px 20px;
  background:linear-gradient(135deg,#202438,#601b2b);
 }
+
 .hero h1{font-size:38px}
 .hero p{color:#ddd}
+
 .btn{
- background:#ff5722;color:white;border:0;
- padding:12px 25px;border-radius:8px;
- cursor:pointer;font-weight:bold;
+ background:#ff5722;
+ color:white;
+ border:0;
+ padding:12px 25px;
+ border-radius:8px;
+ cursor:pointer;
+ font-weight:bold;
 }
-.container{max-width:1100px;margin:auto;padding:30px 15px}
+
+.container{
+ max-width:1100px;
+ margin:auto;
+ padding:30px 15px;
+}
+
 .products{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
  gap:20px;
 }
+
 .card{
- background:#202432;border-radius:14px;
- overflow:hidden;padding:15px;text-align:center;
+ background:#202432;
+ border-radius:14px;
+ overflow:hidden;
+ padding:15px;
+ text-align:center;
 }
+
 .shirt{
- height:180px;display:flex;align-items:center;
- justify-content:center;font-size:75px;
+ height:200px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
  border-radius:10px;
+ overflow:hidden;
 }
+
+.shirt img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+}
+
 .red{background:linear-gradient(135deg,#ed3434,#161616)}
 .purple{background:linear-gradient(135deg,#8739db,#151515)}
 .orange{background:linear-gradient(135deg,#ff8a00,#151515)}
-.blue{background:linear-gradient(135deg,#42b9ff,#fff);color:#111}
+.blue{background:linear-gradient(135deg,#42b9ff,#fff)}
 .green{background:linear-gradient(135deg,#21aa65,#111)}
+
 .card h3{margin:12px}
 .card button{margin:5px}
+
 .order{
- background:#202432;padding:25px;
- border-radius:14px;max-width:600px;margin:25px auto;
+ background:#202432;
+ padding:25px;
+ border-radius:14px;
+ max-width:600px;
+ margin:25px auto;
 }
+
 input,select{
- width:100%;padding:12px;margin:8px 0;
- border:1px solid #555;border-radius:7px;
- background:#111827;color:white;
+ width:100%;
+ padding:12px;
+ margin:8px 0;
+ border:1px solid #555;
+ border-radius:7px;
+ background:#111827;
+ color:white;
 }
-footer{text-align:center;padding:25px;background:#191d29}
+
+footer{
+ text-align:center;
+ padding:25px;
+ background:#191d29;
+}
+
+#result{
+ margin-top:20px;
+ line-height:1.8;
+ overflow-wrap:anywhere;
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -76,7 +146,9 @@ footer{text-align:center;padding:25px;background:#191d29}
 <section class="hero" id="home">
  <h1>ເສື້ອກີລາກະຕໍ້</h1>
  <p>ສະໄຕລ໌ທັນສະໄໝ ໂດດເດັ່ນທຸກການແຂ່ງຂັນ</p>
- <a href="#products"><button class="btn">ເລືອກຊື້ເສື້ອ</button></a>
+ <a href="#products">
+  <button class="btn">ເລືອກຊື້ເສື້ອ</button>
+ </a>
 </section>
 
 <section class="container" id="products">
@@ -87,6 +159,7 @@ footer{text-align:center;padding:25px;background:#191d29}
 <section class="container" id="order">
  <div class="order">
   <h2>ສັ່ງຊື້ເສື້ອ</h2>
+
   <label>ສີເສື້ອ</label>
   <select id="color">
    <option>ແດງ-ດຳ</option>
@@ -98,9 +171,11 @@ footer{text-align:center;padding:25px;background:#191d29}
 
   <label>ຂະໜາດ</label>
   <select id="size">
-   <option>S</option><option>M</option>
+   <option>S</option>
+   <option>M</option>
    <option selected>L</option>
-   <option>XL</option><option>XXL</option>
+   <option>XL</option>
+   <option>XXL</option>
   </select>
 
   <label>ເບີເສື້ອ</label>
@@ -118,6 +193,7 @@ footer{text-align:center;padding:25px;background:#191d29}
   <button class="btn" onclick="orderNow()">
    ຢືນຢັນການສັ່ງຊື້
   </button>
+
   <div id="result"></div>
  </div>
 </section>
@@ -128,43 +204,68 @@ footer{text-align:center;padding:25px;background:#191d29}
 </footer>
 
 <script>
+
 const products=[
- ["ແດງ-ດຳ","red"],
- ["ມ່ວງ-ດຳ","purple"],
- ["ສົ້ມ-ດຳ","orange"],
- ["ຟ້າ-ຂາວ","blue"],
- ["ຂຽວ-ດຳ","green"]
+ ["ແດງ-ດຳ","red","red.jpg"],
+ ["ມ່ວງ-ດຳ","purple","purple.jpg"],
+ ["ສົ້ມ-ດຳ","orange","orange.jpg"],
+ ["ຟ້າ-ຂາວ","blue","blue.jpg"],
+ ["ຂຽວ-ດຳ","green","green.jpg"]
 ];
 
 const list=document.getElementById("productList");
 
 products.forEach((p)=>{
+
  const card=document.createElement("div");
  card.className="card";
- card.innerHTML=`
-  <div class="shirt ${p[1]}">👕</div>
-  <h3>ເສື້ອກະຕໍ້ ${p[0]}</h3>
-  <p>ມີຂະໜາດ S - XXL</p>
-  <button class="btn" onclick="chooseColor('${p[0]}')">
-   ເລືອກແບບນີ້
-  </button>`;
+
+ const shirt=document.createElement("div");
+ shirt.className="shirt "+p[1];
+
+ const img=document.createElement("img");
+ img.src="images/"+p[2];
+ img.alt="ເສື້ອກະຕໍ້ "+p[0];
+
+ shirt.appendChild(img);
+
+ const title=document.createElement("h3");
+ title.textContent="ເສື້ອກະຕໍ້ "+p[0];
+
+ const description=document.createElement("p");
+ description.textContent="ມີຂະໜາດ S - XXL";
+
+ const button=document.createElement("button");
+ button.className="btn";
+ button.textContent="ເລືອກແບບນີ້";
+
+ button.onclick=()=>chooseColor(p[0]);
+
+ card.append(shirt,title,description,button);
  list.appendChild(card);
+
 });
 
 function chooseColor(color){
  document.getElementById("color").value=color;
- document.getElementById("order").scrollIntoView();
+ document.getElementById("order").scrollIntoView({
+  behavior:"smooth"
+ });
 }
 
 function orderNow(){
+
  const color=document.getElementById("color").value;
  const size=document.getElementById("size").value;
- const number=document.getElementById("number").value;
- const shirtName=document.getElementById("shirtName").value;
+ const number=document.getElementById("number").value.trim();
+ const shirtName=document.getElementById("shirtName").value.trim();
  const quantity=document.getElementById("quantity").value;
- const customer=document.getElementById("customer").value;
+ const customer=document.getElementById("customer").value.trim();
 
- if(!customer || !number || quantity<1){
+ if(!customer || !number || !shirtName ||
+    !Number.isInteger(Number(quantity)) ||
+    Number(quantity)<1){
+
   alert("ກະລຸນາປ້ອນຂໍ້ມູນໃຫ້ຄົບ");
   return;
  }
@@ -178,10 +279,21 @@ function orderNow(){
 ຊື່ເສື້ອ: ${shirtName}
 ຈຳນວນ: ${quantity} ໂຕ`;
 
- document.getElementById("result").innerHTML=
- `<p style="color:#4ade80">ກຽມລາຍລະອຽດການສັ່ງຊື້ສຳເລັດ!</p>
- <pre style="white-space:pre-wrap">${message}</pre>`;
+ const result=document.getElementById("result");
+ result.replaceChildren();
+
+ const success=document.createElement("p");
+ success.style.color="#4ade80";
+ success.textContent="ກຽມລາຍລະອຽດການສັ່ງຊື້ສຳເລັດ!";
+
+ const details=document.createElement("pre");
+ details.style.whiteSpace="pre-wrap";
+ details.textContent=message;
+
+ result.append(success,details);
 }
+
 </script>
+
 </body>
 </html>
